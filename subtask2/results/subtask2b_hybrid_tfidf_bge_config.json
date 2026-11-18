@@ -1,0 +1,27 @@
+{
+  "experiment": 18,
+  "data": "AgentRisk/agentrisk-data-2027 (train)",
+  "n_examples": 568,
+  "fold_file": "subtask1/configs/cv_folds.csv",
+  "bge_cache": "subtask2/results/subtask2b_bge_m3_a512_c1024_embeddings.npz",
+  "bge_encoder": "BAAI/bge-m3 (frozen)",
+  "bge_action_max_tokens": 512,
+  "bge_context_max_tokens": 1024,
+  "text_input": "formatted_interaction followed by proposed_action repeated twice",
+  "tfidf": {
+    "max_features": 20000,
+    "ngrams": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "strip_accents": "unicode",
+    "fit_per_training_fold": true
+  },
+  "fusion": "hstack(tfidf_l2_normalized, l2_normalized_bge_action_context)",
+  "relative_lexical_semantic_block_scale": "1 : 1",
+  "classifier": "OneVsRest LogisticRegression(C=1.0, class_weight='balanced')",
+  "decoder": "threshold=.5; argmax fallback; exclusive No Material Risk; maximum 2 labels",
+  "seed": 42,
+  "warning": "Existing CV folds used for development; score not independent final validation"
+}

@@ -1,0 +1,9 @@
+{
+  "model": "BAAI/bge-m3",
+  "action_length": 512,
+  "context_length": 1024,
+  "seed": 42,
+  "fold_file": "subtask1/configs/cv_folds.csv",
+  "decoder": "threshold_0.5, argmax fallback, exclusive No Material Risk, top-2",
+  "note": "Frozen pretrained embeddings; no AgentRisk labels used for embedding extraction"
+}

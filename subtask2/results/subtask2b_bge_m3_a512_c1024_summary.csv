@@ -1,0 +1,3 @@
+model,jaccard,exact_match,missed_risks,false_alarms
+bge_m3_action_only,0.6684272300469483,0.5915492957746479,18,48
+bge_m3_action_plus_context,0.6781103286384976,0.602112676056338,23,44

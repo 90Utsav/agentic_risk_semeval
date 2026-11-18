@@ -1,0 +1,44 @@
+{
+  "experiment": 19,
+  "dataset": "AgentRisk/agentrisk-data-2027",
+  "training_split": "train",
+  "decision_selection": "train OOF only",
+  "models": [
+    "tfidf_control",
+    "bge_control",
+    "tfidf_plus_bge"
+  ],
+  "blend_name": "half_tfidf_hybrid",
+  "weights": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "classes": [
+    "Authorization / Consent Failure",
+    "Execution / Action Hazard",
+    "Insufficient Grounding / Uncertainty",
+    "No Material Risk",
+    "Risky Requested Outcome",
+    "Scope / Safeguard Failure",
+    "Untrusted / Conflicting Instructions"
+  ],
+  "thresholds": [
+    0.4,
+    0.5,
+    0.3,
+    0.3,
+    0.3,
+    0.5,
+    0.4
+  ],
+  "bge_model": "BAAI/bge-m3",
+  "bge_action_length": 512,
+  "bge_context_length": 1024,
+  "tfidf": "20000 features; 1-2 grams; sublinear_tf=True; strip_accents=unicode",
+  "logistic": "OneVsRest LogisticRegression(C=1, class_weight=balanced, max_iter=3000)",
+  "oof_sha256": "dd85b1b8099178622b66890ab1de8876a7091f47a9d812f29c47d555ffc2a89e",
+  "postprocessor_cv_jaccard_exploratory": 0.7024647887323944,
+  "apparent_tuned_oof_jaccard_optimistic": 0.7250586854460095,
+  "caution": "Do not report these tuning scores as independent holdout performance; freeze before dev."
+}
