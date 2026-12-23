@@ -1,0 +1,35 @@
+
+# Virtual environments
+.venv/
+.venv-ml/
+venv/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model files and embeddings
+*.npz
+*.npy
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.safetensors
+
+# Archives and logs
+*.zip
+*.log
+
+# Experimental outputs
+**/results/
+**/data/
+
+# Credentials
+.env
+.env.*
